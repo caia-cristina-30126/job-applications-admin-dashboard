@@ -11,6 +11,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
 
   const [statusFilter, setStatusFilter] = useState("")
+  const [filtersOn, setFiltersOn] = useState(false)
 
   useEffect(() => {
     applicationsResponse(statusFilter)
@@ -56,18 +57,32 @@ function App() {
         <select
           id="statusFilter"
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
+          onChange={(e) => { setStatusFilter(e.target.value); setFiltersOn(true) }}
           style={{ padding: "4px 8px", marginRight: "8px" }}
         >
           <option value="">Select status</option>
           <option value="applied">applied</option>
           <option value="rejected">rejected</option>
-
         </select>
-        <button>
-          Apply Filter
-        </button>
       </div>
+
+      <label style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <input
+          type="checkbox"
+          checked={filtersOn}
+          onChange={() => {
+            setFiltersOn((prev) => {
+
+              const newFiltersOn = !prev
+              if (newFiltersOn === false) {
+                setStatusFilter("")
+              }
+              return newFiltersOn
+            })
+          }}
+        />
+        Show filtered applications
+      </label>
 
       <div style={applicationsContainerStyle}>
         {loading ? (
