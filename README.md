@@ -1,4 +1,5 @@
-Admin Dashboard - Job Applications
+Admin Dashboard - Job Applications 
+
 This repository contains the code for an Admin Dashboard for managing job applications. The project is divided into two main folders:
 - server – Node.js/Express backend
 - client – React frontend
@@ -15,9 +16,13 @@ The server exposes two APIs:
 This API allows importing new applications and retrieving existing ones.
 
 - Importing Applications: The API accepts a specific data format (example below). Requests can be made via Postman.
-- example of a request:
+ 
+ example of a request:
+ 
  POST http://localhost:8080/api/import/applications; 
+ 
  Body raw JSON format:
+ 
 [
  { "applicantId": 1, "jobId": 101, "status": "applied" },
  { "applicantId": 2, "jobId": 101, "status": "rejected" },
@@ -42,3 +47,11 @@ Expected result:
 Example:
 
 GET http://localhost:8080/api/applications?status=rejected
+
+Client
+
+The frontend is a simple React app with one page:
+- Runs locally on localhost.
+- Makes a single request to the backend API to fetch grouped applications.
+- Can optionally send a query parameter to filter applications by status ('applied' or 'rejected').
+- Displays the grouped applications in a simple view for the admin.
