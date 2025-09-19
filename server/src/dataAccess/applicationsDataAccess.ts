@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import { Application } from '../services/applicationsService'
+import { Application } from '../types/application'
 
 const PATH = path.join(__dirname, "applications.json")
 

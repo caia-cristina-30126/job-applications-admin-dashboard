@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
-import { ApplicationStatus, getApplicationsGroupedBy, GroupedBy } from './services/applicationsService';
+import { getApplicationsGroupedBy } from './services/applicationsService';
 import { importApplications } from './services/importService';
+import { ApplicationStatus } from './types/application';
+import { GroupedBy } from './types/groupedBy';
 
 const app = express();
 app.use(express.json())

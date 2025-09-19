@@ -1,0 +1,1 @@
+export type GroupedBy = 'JOB' | 'APPLICANT'

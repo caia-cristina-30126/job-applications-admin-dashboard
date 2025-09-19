@@ -1,9 +1,6 @@
 import { getAll } from "../dataAccess/applicationsDataAccess"
-
-export type GroupedBy = 'JOB' | 'APPLICANT'
-export type ApplicationStatus =
-    "APPLIED" | "REJECTED"
-
+import { Application, ApplicationStatus } from "../types/application"
+import { GroupedBy } from "../types/groupedBy"
 
 export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB', status?: ApplicationStatus) => {
 
@@ -20,13 +17,6 @@ export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB', status?: 
 }
 
 
-export interface Application {
-    applicantId: number
-    jobId: number
-    status?: ApplicationStatus
-}
-
-
 const groupByJob = (applications: Application[], statusFilter?: ApplicationStatus) => {
 
     let result = []
@@ -35,7 +25,6 @@ const groupByJob = (applications: Application[], statusFilter?: ApplicationStatu
     const jobIdList = new Set<number>()
 
     applications.forEach((application) => {
-
         jobIdList.add(application.jobId)
         if (application.status) {
             const existing = appliedJobMap.get(application.jobId);
@@ -60,11 +49,14 @@ const groupByJob = (applications: Application[], statusFilter?: ApplicationStatu
         result.push({ jobId, counts: { applied: appliedJobMap.get(jobId), rejected: rejectedJobMap.get(jobId) } })
     }
 
+
     switch (statusFilter) {
         case "APPLIED": result = result.filter((r) => r.counts.applied); break
         case "REJECTED": result = result.filter((r) => r.counts.rejected)
 
     }
+
+
 
     return result
 }

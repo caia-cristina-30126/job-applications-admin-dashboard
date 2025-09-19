@@ -1,5 +1,6 @@
 import { saveAll } from "../dataAccess/applicationsDataAccess"
-import { Application, getApplicationsGroupedBy } from "./applicationsService"
+import { Application } from "../types/application"
+import { getApplicationsGroupedBy } from "./applicationsService"
 
 export const importApplications = (data: Application[]) => {
     // save all data
