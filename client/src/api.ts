@@ -1,12 +1,10 @@
 import { Application } from "./models/application";
 
-const API_URL = "http://localhost:8080";
-
-
-export const applicationsResponse = async (): Promise<Application[]> => {
-    const response = await fetch(`${API_URL}/api/applications/count`);
+export const applicationsResponse = async (statusFilter?: string): Promise<Application[]> => {
+    console.log("status filter", statusFilter)
+    const response = await fetch(`http://localhost:8080/api/applications/count?status=${statusFilter}`)
     if (!response.ok) {
-        throw new Error('Failed to fetch data');
+        throw new Error('Failed to fetch data')
     }
     return response.json();
-};
+}

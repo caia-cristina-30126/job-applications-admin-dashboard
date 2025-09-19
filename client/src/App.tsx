@@ -10,12 +10,14 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [statusFilter, setStatusFilter] = useState("")
+
   useEffect(() => {
-    applicationsResponse()
+    applicationsResponse(statusFilter)
       .then((items) => setApplications(items))
       .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+      .finally(() => setLoading(false))
+  }, [statusFilter])
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -31,7 +33,7 @@ function App() {
     fontSize: "32px",
     fontWeight: "bold",
     margin: 'auto'
-  };
+  }
 
   const applicationsContainerStyle: React.CSSProperties = {
     display: "flex",
@@ -44,6 +46,29 @@ function App() {
   return (
     <div style={pageContainerStyle}>
       <div style={titleStyle}>Applications</div>
+      <p style={{ fontSize: "14px", color: "#555", marginBottom: "8px" }}>
+        Only jobs with at least 1 application in the selected status will be shown.
+      </p>
+      <div>
+        <label htmlFor="statusFilter" >
+          Status Filter:
+        </label>
+        <select
+          id="statusFilter"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          style={{ padding: "4px 8px", marginRight: "8px" }}
+        >
+          <option value="">Select status</option>
+          <option value="applied">applied</option>
+          <option value="rejected">rejected</option>
+
+        </select>
+        <button>
+          Apply Filter
+        </button>
+      </div>
+
       <div style={applicationsContainerStyle}>
         {loading ? (
           <h6>Loading...</h6>
@@ -56,7 +81,7 @@ function App() {
         )}
       </div>
     </div>
-  );
+  )
 }
 
 export default App;
