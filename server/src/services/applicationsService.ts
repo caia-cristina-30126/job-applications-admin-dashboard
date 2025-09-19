@@ -2,13 +2,13 @@ import { getAll } from "../dataAccess/applicationsDataAccess"
 import { Application, ApplicationStatus } from "../types/application"
 import { GroupedBy } from "../types/groupedBy"
 
-export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB', status?: ApplicationStatus) => {
+export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB') => {
 
     const applications = getAll()
 
     let groupedApplications
     switch (groupedBy) {
-        case "JOB": groupedApplications = groupByJob(applications, status); break;
+        case "JOB": groupedApplications = groupByJob(applications); break;
         case "APPLICANT": throw Error("Not implemented");
         default: throw Error("Applications can be grouped either by job or applicant.")
     }
@@ -17,7 +17,7 @@ export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB', status?: 
 }
 
 
-const groupByJob = (applications: Application[], statusFilter?: ApplicationStatus) => {
+const groupByJob = (applications: Application[]) => {
 
     let result = []
     const appliedJobMap = new Map<number, number>()
@@ -49,15 +49,25 @@ const groupByJob = (applications: Application[], statusFilter?: ApplicationStatu
         result.push({ jobId, counts: { applied: appliedJobMap.get(jobId), rejected: rejectedJobMap.get(jobId) } })
     }
 
+    return result
+}
 
+export const getApplicationsFilteredByStatus = (applications: {
+    jobId: number;
+    counts: {
+        applied: number | undefined;
+        rejected: number | undefined;
+    };
+}[], statusFilter: ApplicationStatus) => {
+
+    let result
     switch (statusFilter) {
-        case "APPLIED": result = result.filter((r) => r.counts.applied); break
-        case "REJECTED": result = result.filter((r) => r.counts.rejected)
-
+        case "APPLIED": result = applications.filter((application) => application.counts.applied); break
+        case "REJECTED": result = applications.filter((application) => application.counts.rejected); break
+        default: throw Error("Applications can be filtered either by applied or rejected.")
     }
 
-
-
     return result
+
 }
 

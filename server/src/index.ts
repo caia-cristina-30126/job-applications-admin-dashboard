@@ -1,5 +1,5 @@
 import express, { Request, Response } from 'express';
-import { getApplicationsGroupedBy } from './services/applicationsService';
+import { getApplicationsFilteredByStatus, getApplicationsGroupedBy } from './services/applicationsService';
 import { importApplications } from './services/importService';
 import { ApplicationStatus } from './types/application';
 import { GroupedBy } from './types/groupedBy';
@@ -24,7 +24,12 @@ app.get('/api/applications/count', (req, res) => {
   const groupedBy = (queryParams.groupedBy as string)?.toUpperCase() as GroupedBy
   const status = (queryParams.status as string)?.toUpperCase() as ApplicationStatus
 
-  const result = getApplicationsGroupedBy(groupedBy, status)
+  let result = getApplicationsGroupedBy(groupedBy)
+  console.log("result before filtering by ststus", result)
+  if (status) {
+    result = getApplicationsFilteredByStatus(result, status)
+  }
+
   res.status(200).send(result);
 
 });
