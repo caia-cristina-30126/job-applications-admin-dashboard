@@ -16,6 +16,23 @@ export const getApplicationsGroupedBy = (groupedBy: GroupedBy = 'JOB') => {
     return groupedApplications
 }
 
+export const getApplicationsFilteredByStatus = (applications: {
+    jobId: number;
+    counts: {
+        applied: number | undefined;
+        rejected: number | undefined;
+    };
+}[], statusFilter: ApplicationStatus) => {
+
+    let result
+    switch (statusFilter) {
+        case "APPLIED": result = applications.filter((application) => application.counts.applied); break
+        case "REJECTED": result = applications.filter((application) => application.counts.rejected); break
+        default: throw Error("Applications can be filtered either by applied or rejected.")
+    }
+
+    return result
+}
 
 const groupByJob = (applications: Application[]) => {
 
@@ -52,22 +69,5 @@ const groupByJob = (applications: Application[]) => {
     return result
 }
 
-export const getApplicationsFilteredByStatus = (applications: {
-    jobId: number;
-    counts: {
-        applied: number | undefined;
-        rejected: number | undefined;
-    };
-}[], statusFilter: ApplicationStatus) => {
 
-    let result
-    switch (statusFilter) {
-        case "APPLIED": result = applications.filter((application) => application.counts.applied); break
-        case "REJECTED": result = applications.filter((application) => application.counts.rejected); break
-        default: throw Error("Applications can be filtered either by applied or rejected.")
-    }
-
-    return result
-
-}
 
