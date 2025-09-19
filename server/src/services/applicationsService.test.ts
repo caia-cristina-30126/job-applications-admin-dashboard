@@ -7,11 +7,11 @@ jest.mock('../dataAccess/applicationsDataAccess', () => ({
 }))
 describe('applicationsService', () => {
     const dummyGroupedApplications: {
-        jobId: number;
+        jobId: number
         counts: {
             applied?: number
             rejected?: number
-        };
+        }
     }[] = [{
         jobId: 1,
         counts: {

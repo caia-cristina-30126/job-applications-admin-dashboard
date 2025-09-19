@@ -3,9 +3,11 @@ import { getApplicationsFilteredByStatus, getApplicationsGroupedBy } from './ser
 import { importApplications } from './services/importService';
 import { ApplicationStatus } from './types/application';
 import { GroupedBy } from './types/groupedBy';
+import cors from 'cors';
 
 const app = express();
 app.use(express.json())
+app.use(cors());
 const PORT = process.env.PORT || 8080;
 
 app.get('/api/probe', (req: Request, res: Response) => {
